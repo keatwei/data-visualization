@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Charges Dashboard</title>
+    <meta name="description" content="Premium interactive data visualization dashboard for medical charges tracking.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Libraries -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+
+<body>
+    <div id="app" class="dashboard-container">
+        <!-- Header Section: KPIs -->
+        <header class="header-section">
+            <h1 class="dashboard-title">Medical Analytics Dashboard</h1>
+            <div id="kpi-container" class="kpi-grid">
+                <!-- KPI Cards will be injected here -->
+                <div class="kpi-card glass" id="kpi-avg-charge">
+                    <div class="kpi-label">Avg. Medical Charge</div>
+                    <div class="kpi-value" id="val-avg-charge">$0</div>
+                    <div class="kpi-decoration"></div>
+                </div>
+                <div class="kpi-card glass" id="kpi-avg-bmi">
+                    <div class="kpi-label">Avg. BMI</div>
+                    <div class="kpi-value" id="val-avg-bmi">0.0</div>
+                    <div class="kpi-decoration"></div>
+                </div>
+                <div class="kpi-card glass" id="kpi-smoker-ratio">
+                    <div class="kpi-label">Smoker Ratio</div>
+                    <div class="kpi-value" id="val-smoker-ratio">0%</div>
+                    <div class="kpi-decoration"></div>
+                </div>
+                <div class="kpi-card glass" id="kpi-sample-size">
+                    <div class="kpi-label">Total Sample Size</div>
+                    <div class="kpi-value" id="val-sample-size">0</div>
+                    <div class="kpi-decoration"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="chart-grid">
+                <!-- Row 1: Primary Analysis -->
+                <div class="chart-container glass full-width" id="scatter-plot-container">
+                    <div class="chart-header">
+                        <h2 class="chart-title">Charges vs. Age & Lifestyle</h2>
+                        <p class="chart-subtitle">Exploring correlations between age, smoking status, and costs</p>
+                    </div>
+                    <div id="scatter-plot" class="chart-canvas"></div>
+                </div>
+
+                <!-- Row 2: Distribution Analysis -->
+                <div class="chart-container glass" id="regional-chart-container">
+                    <div class="chart-header">
+                        <h2 class="chart-title">Regional Cost Distribution</h2>
+                        <p class="chart-subtitle">Average charges by geographic region</p>
+                    </div>
+                    <div id="regional-chart" class="chart-canvas"></div>
+                </div>
+
+                <div class="chart-container glass" id="bmi-chart-container">
+                    <div class="chart-header">
+                        <h2 class="chart-title">BMI Profile</h2>
+                        <p class="chart-subtitle">Distribution of health categories</p>
+                    </div>
+                    <div id="bmi-chart" class="chart-canvas"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main Entry Point -->
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
